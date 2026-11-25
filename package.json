@@ -1,0 +1,16 @@
+{
+  "name": "jadwal-jaga-bulanan",
+  "version": "1.1.0",
+  "description": "Aplikasi penyusun jadwal jaga bulanan dengan ekspor Excel dan PDF",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "jspdf": "^2.5.1"
+  }
+}

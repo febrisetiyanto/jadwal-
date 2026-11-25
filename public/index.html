@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jadwal Jaga Bulanan</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/exceljs.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Jadwal Jaga Bulanan</h1><p>Susun jadwal dengan klik, lalu unduh sebagai Excel atau PDF.</p></div>
+<div class="row"><button class="pri" id="bx">Unduh Excel</button><button class="pri" id="bp">Unduh PDF</button></div>
+</header>
+<div id="msg" role="status"></div>
+
+<section class="card"><h2>Judul dan periode</h2>
+<div class="row">
+<label>Judul jadwal<input data-s="title"></label>
+<label>Lokasi / unit<input data-s="loc"></label>
+<label>Alamat<input data-s="addr"></label>
+<label style="flex:0 1 140px">Bulan<select id="mo"></select></label>
+<label style="flex:0 1 90px">Tahun<input data-s="y" type="number" min="2000" max="2100"></label>
+</div></section>
+
+<section class="card"><h2>Kuas kode shift</h2>
+<div class="chips" id="chips"></div>
+<p class="hint">Pilih kode, lalu klik atau seret di tabel untuk mengisi. Tombol angka 1-9 memilih kode, 0 memilih Kosong. Klik angka tanggal untuk menandai atau membatalkan tanggal merah.</p></section>
+
+<div class="wrap"><table id="grid"></table></div>
+<div class="row" style="margin:10px 0 14px"><button id="add">+ Tambah pegawai</button><button id="clr">Kosongkan jadwal bulan ini</button></div>
+
+<section class="card"><h2>Daftar kode shift dan keterangan</h2>
+<div class="cr" style="color:var(--mu);font-size:12px"><span style="width:96px">Kode di tabel</span><span style="width:60px">Singkatan</span><span style="width:150px">Nama</span><span style="width:130px">Jam</span><span>Kelompok</span></div>
+<div id="ced"></div><button id="addc">+ Tambah kode</button>
+<p class="hint">Kelompok menentukan hitungan kolom Shift P, S, M. Mengganti kode akan ikut mengubah sel yang sudah terisi.</p></section>
+
+<section class="card"><h2>Tanda tangan</h2>
+<div class="row">
+<label>Teks atas kanan<input data-s="buat"></label>
+<label>Jabatan kiri<input data-s="sigL"></label><label>Nama kiri (kosong = titik-titik)<input data-s="nmL"></label>
+<label>Jabatan kanan<input data-s="sigR"></label><label>Nama kanan (kosong = titik-titik)<input data-s="nmR"></label>
+</div></section>
+
+<section class="card"><h2>Cadangan data</h2>
+<div class="row"><button id="bk">Cadangkan data (JSON)</button><button id="rs">Pulihkan dari cadangan</button><input type="file" id="rf" accept="application/json,.json" hidden></div>
+<p class="hint">Data tersimpan otomatis di browser ini. Buat cadangan sebelum membersihkan data browser atau pindah komputer.</p></section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/export.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
